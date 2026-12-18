@@ -113,7 +113,7 @@ const content = {
     voteLinked: '선택한 항목을 기존 이메일 등록 정보에 연결했어요.',
     alreadyRegistered: '이미 등록된 이메일 주소예요.',
     storageError: '등록 정보를 저장하거나 불러오지 못했어요. 브라우저 저장 공간을 확인해 주세요.',
-    countLabel: '이 브라우저에서 등록된 대기자:',
+    countLabel: '대기자:',
     countUnit: '명',
   },
   footer: {
