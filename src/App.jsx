@@ -1,16 +1,49 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import content from './content.js'
 import Waitlist from './components/Waitlist.jsx'
 
+function navigateToSection(event, sectionId) {
+  const section = document.getElementById(sectionId)
+  if (!section) {
+    return
+  }
+
+  event.preventDefault()
+  window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
+  section.scrollIntoView({ behavior: 'auto', block: 'start' })
+}
+
 function App() {
   const [selectedExpectation, setSelectedExpectation] = useState(null)
+
+  useEffect(() => {
+    const sectionId = window.location.hash.slice(1)
+    if (!sectionId) {
+      return
+    }
+
+    const section = document.getElementById(sectionId)
+    if (section) {
+      section.scrollIntoView({ behavior: 'auto', block: 'start' })
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${window.location.search}`,
+      )
+    }
+  }, [])
 
   return (
     <>
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand" href="#top" aria-label={content.brand.ariaLabel}>
+          <a
+            className="brand"
+            href="#top"
+            aria-label={content.brand.ariaLabel}
+            onClick={(event) => navigateToSection(event, 'top')}
+          >
             <span className="brand-mark" aria-hidden="true">
               <svg viewBox="0 0 24 24">
                 <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.463.402.807a6.5 6.5 0 0 0 8.268 8.268c.344-.215.829-.003.803.397Z" />
@@ -20,7 +53,13 @@ function App() {
           </a>
           <nav className="site-nav" aria-label={content.navigation.label}>
             {content.navigation.links.map((link) => (
-              <a key={link.href} href={link.href}>{link.label}</a>
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(event) => navigateToSection(event, link.href.slice(1))}
+              >
+                {link.label}
+              </a>
             ))}
           </nav>
         </div>
@@ -32,7 +71,11 @@ function App() {
             <p className="eyebrow">{content.hero.eyebrow}</p>
             <h1>{content.hero.title}</h1>
             <p className="hero-description">{content.hero.description}</p>
-            <a className="button button-primary" href="#expectations">
+            <a
+              className="button button-primary"
+              href="#expectations"
+              onClick={(event) => navigateToSection(event, 'expectations')}
+            >
               {content.hero.action}
               <span aria-hidden="true">↗</span>
             </a>
@@ -143,7 +186,12 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <a className="brand" href="#top" aria-label={content.brand.ariaLabel}>
+        <a
+          className="brand"
+          href="#top"
+          aria-label={content.brand.ariaLabel}
+          onClick={(event) => navigateToSection(event, 'top')}
+        >
           <span className="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.463.402.807a6.5 6.5 0 0 0 8.268 8.268c.344-.215.829-.003.803.397Z" />
