@@ -444,6 +444,10 @@ h3 {
   background: var(--soft);
 }
 
+.faq {
+  padding-top: 48px;
+}
+
 .faq-list {
   max-width: 860px;
   margin-inline: auto;
@@ -505,6 +509,10 @@ h3 {
   margin: 15px 0 0;
   color: var(--muted);
   font-size: 15px;
+}
+
+.expectations {
+  padding-bottom: 48px;
 }
 
 .expectation-list {
@@ -607,7 +615,7 @@ h3 {
 
 .waitlist {
   display: grid;
-  margin-bottom: 88px;
+  margin-bottom: 0;
   padding: 66px;
   border: 1px solid var(--line);
   border-radius: 30px;
@@ -806,6 +814,14 @@ h3 {
     padding-block: 78px;
   }
 
+  .expectations {
+    padding-bottom: 32px;
+  }
+
+  .faq {
+    padding-top: 36px;
+  }
+
   .section-heading {
     margin-bottom: 34px;
   }
@@ -851,7 +867,7 @@ h3 {
   }
 
   .waitlist {
-    margin-bottom: 52px;
+    margin-bottom: 0;
     padding: 34px 24px;
     grid-template-columns: 1fr;
     gap: 30px;

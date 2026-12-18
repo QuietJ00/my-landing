@@ -32,7 +32,7 @@ function App() {
             <p className="eyebrow">{content.hero.eyebrow}</p>
             <h1>{content.hero.title}</h1>
             <p className="hero-description">{content.hero.description}</p>
-            <a className="button button-primary" href="#waitlist">
+            <a className="button button-primary" href="#expectations">
               {content.hero.action}
               <span aria-hidden="true">↗</span>
             </a>
@@ -90,21 +90,11 @@ function App() {
           </div>
         </section>
 
-        <section className="faq section-spacing" id="faq">
-          <div className="section-wrap">
-            <div className="section-heading">
-              <p className="eyebrow">{content.faq.eyebrow}</p>
-              <h2>{content.faq.title}</h2>
-            </div>
-            <div className="faq-list">
-              {content.faq.items.map((item) => (
-                <details className="faq-item" key={item.question}>
-                  <summary>{item.question}</summary>
-                  <p>{item.answer}</p>
-                </details>
-              ))}
-            </div>
-          </div>
+        <section className="closing section-wrap" id="open-news">
+          <div className="closing-decoration" aria-hidden="true">{content.brand.name}</div>
+          <p className="eyebrow">{content.closing.eyebrow}</p>
+          <h2>{content.closing.title}</h2>
+          <p>{content.closing.description}</p>
         </section>
 
         <section className="expectations section-wrap section-spacing" id="expectations">
@@ -132,14 +122,24 @@ function App() {
             ))}
           </ul>
         </section>
-
-        <section className="closing section-wrap" id="open-news">
-          <div className="closing-decoration" aria-hidden="true">{content.brand.name}</div>
-          <p className="eyebrow">{content.closing.eyebrow}</p>
-          <h2>{content.closing.title}</h2>
-          <p>{content.closing.description}</p>
-        </section>
         <Waitlist selectedExpectation={selectedExpectation} />
+
+        <section className="faq section-spacing" id="faq">
+          <div className="section-wrap">
+            <div className="section-heading">
+              <p className="eyebrow">{content.faq.eyebrow}</p>
+              <h2>{content.faq.title}</h2>
+            </div>
+            <div className="faq-list">
+              {content.faq.items.map((item) => (
+                <details className="faq-item" key={item.question}>
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       <footer className="site-footer">
